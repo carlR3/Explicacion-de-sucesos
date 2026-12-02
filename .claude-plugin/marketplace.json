@@ -10,8 +10,8 @@
     {
       "name": "ensayo-3d",
       "source": "./plugins/ensayo-3d",
-      "description": "Videos verticales tipo ensayo visual 3D (como los de Fe y Política): una metáfora en 3D por frase, cifras que cuentan, subtítulos karaoke y logo de agua, sin música ni efectos.",
-      "version": "0.1.0"
+      "description": "Videos verticales tipo ensayo visual 3D (como los de Fe y Política): una metáfora en 3D por frase, protagonistas de luz, mercados, ciudad desde arriba, mapas con relieve, cifras que cuentan y subtítulos en cajita; sin logo, sin música ni efectos.",
+      "version": "0.2.0"
     }
   ]
 }

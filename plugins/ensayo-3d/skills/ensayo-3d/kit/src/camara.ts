@@ -68,6 +68,11 @@ export const CAMARAS: Record<string, Record<string, Camara>> = {
     frente: { desde: [0, 3.2, 15], hasta: [0, 3.0, 11.5], mira: [0, 2.6, 0], fov: 38 },
     cerca: { desde: [0.6, 2.8, 8.5], hasta: [0, 2.8, 6.5], mira: [0, 2.6, 0], fov: 36 },
   },
+  barrio: {
+    arriba: { desde: [0, 82, 9], hasta: [0, 66, 7], mira: [0, 0, 0], fov: 40 },
+    oblicua: { desde: [0, 40, 40], hasta: [0, 31, 31], mira: [0, 0, -2], fov: 45 },
+    baja: { desde: [-22, 13, 26], hasta: [-15, 10, 19], mira: [0, 0, 0], fov: 45 },
+  },
   mapa: {
     arriba: { desde: [0, 30, 14], hasta: [0, 24, 10], mira: [0, 0, 0], fov: 40 },
   },

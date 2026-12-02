@@ -12,6 +12,13 @@ La regla del estilo: **cada frase es una imagen que se entiende sin sonido**. Na
 | «Ni la mitad», «solo 4 de cada 100» | se ve el grupo entero y desaparece la parte que falta, o se colorean los que sí | dos `multitud` (una con `desaparece`) o `destacados` con `brillan` |
 | Gente que se va (migración, renuncias) | fila de personas caminando hacia el fondo y la calle queda vacía | `multitud` `fila` + `destacados` `salen` con `hacia` lejos |
 | Secuestro, captura | personas que se pintan de rojo y se van | `multitud` con `destacados` {`accion`: `salen`, `color`: rojo} |
+| Los protagonistas (los 4 que desaparecieron, la víctima, «él») | personas de luz crema y dorada que brillan entre la gente normal; caminan, se quedan, se apagan | `multitud` {`estilo`: `luz`} con `caminan` o `destacados` |
+| Un mercado, la vida diaria del barrio | calle de tierra con fachadas de colores, toldos rayados, puestos de frutas y telas colgadas | `calle` {`mercado`} de `dia` o `atardecer` |
+| Las pandillas controlan la ciudad | la ciudad vista desde arriba y las calles se van pintando de rojo desde un punto; un anillo marca el lugar del hecho | `barrio` {`zonas`, `resaltar`} con cámara `arriba` |
+| Ataque, emboscada, algo que se quemó | vehículo quemado con llamas y una columna de humo negro | `blindado` {`quemado`} + `fuego` |
+| Operativo de noche, convoy | blindados con los faros encendidos en la oscuridad | `blindado` {`faros`} en `noche` |
+| Desierto, frontera, camino de tierra | todo dorado y lavado por el polvo, convoy que avanza | `explanada` + ambiente `polvo` |
+| Una amenaza, un mensaje, un audio filtrado | celular flotando con burbujas de chat y un brillo rojo detrás | `celular` en `vacio` `oscuro` |
 | Detenidos, presos | filas de personas sentadas de espaldas; la cifra sube | `multitud` `filas` `preso` `sentados` + `aparecen` + `cifra` |
 | Cárcel | reja con letrero (NARCOS, CORRUPTOS) o el complejo visto desde el aire | `carcel` `reja` / `complejo` |
 | Guerra a las pandillas, operativo | helicóptero con reflector sobre la calle; blindados que entran | `helicoptero` `foco`, `blindado` con `ruta` |
@@ -29,7 +36,7 @@ La regla del estilo: **cada frase es una imagen que se entiende sin sonido**. Na
 | El Gobierno, el Congreso, una institución | edificio de columnas y cúpula, con el nombre | `edificio` {`nombre`} |
 | «El pueblo», apoyo popular | plaza llena con banderas y una pancarta | `plaza` + `multitud` {`banderas`} + `pancarta` |
 | El miedo cambió de bando, el barrio revive | la calle oscura de antes ahora con banderines, bombillos y gente | `calle` {`banderines`} + `multitud` |
-| Un país (presentarlo) | el mapa con su bandera pintada encima y la pastilla con el nombre | `mapa` `resaltar` {`bandera`} + `nombres` |
+| Un país (presentarlo) | el mapa con relieve (verde y café), agua turquesa en la costa y la pastilla con el nombre; o con su bandera pintada encima cuando el país es «un personaje» | `mapa` + `nombres` (con `resaltar` {`bandera`} si hace falta) |
 | Recuperar algo (un estadio, una zona) | se iza la bandera | `bandera` {`sube`} |
 | Un vecino o un testigo | silueta en la puerta de su casa con luz cálida y la etiqueta «UN VECINO» | `calle` + `silueta` + `etiqueta` |
 | Cierre, llamado a compartir | grúa hacia arriba sobre la multitud o el mundo principal del video | la cámara sube y se abre |
@@ -43,6 +50,8 @@ La regla del estilo: **cada frase es una imagen que se entiende sin sonido**. Na
 5. **Lo que dice la voz pasa en pantalla en ese momento.** Si la voz dice «helicópteros», el helicóptero entra con esa palabra. Si dice «90.000», la cifra llega a 90.000 en ese instante.
 6. **Las cifras en pastilla y los nombres en etiqueta** cuando la voz los dice. Nada de párrafos de texto en pantalla: el texto lo lleva el subtítulo.
 7. **Personas reales siempre en silueta** (sin cara), con un accesorio que las distinga (gorra, peinado) y su nombre en etiqueta.
-8. **Colores con sentido.** Rojo para peligro, crimen o pérdida. Azul para el Estado, el orden o la ONU. Dorado o cálido para la gente, la vida y la esperanza. Los colores de la bandera para el país del que se habla.
-9. **Composición vertical.** Lo importante va al centro. La franja de arriba (subtítulos, hasta el 25 %) y la de abajo (logo, desde el 85 %) van más limpias. Nada importante cortado en los bordes.
-10. **Cierre:** después de la última palabra entran 3 segundos de placa con el logo. Sin música ni efectos: eso lo pone Carlos en la edición.
+8. **Luz y color como en la referencia.** Cielos con degradado y nubes (día azul intenso, atardecer y ocaso morado con naranja), colores vivos en las fachadas, luz cálida que recorta a la gente por detrás. Los protagonistas brillan (`estilo: luz`) y lo demás queda en tonos normales para que el ojo vaya a ellos. De noche, lo que importa lleva su propia luz (faros, fuego, ventanas, el celular).
+9. **La gente se mueve.** Personas que caminan con piernas y brazos, multitudes que saltan con los brazos arriba, vehículos que avanzan. Nada de muñecos quietos más de 2 segundos.
+10. **Colores con sentido.** Rojo para peligro, crimen o pérdida. Azul para el Estado, el orden o la ONU. Dorado o cálido para la gente, la vida y la esperanza. Los colores de la bandera para el país del que se habla.
+11. **Composición vertical.** Lo importante va al centro. La franja de arriba (subtítulos, hasta el 25 %) va más limpia. Nada importante cortado en los bordes.
+12. **Cierre:** el video termina con la última imagen medio segundo después de la última palabra. **Sin logo ni placa** (solo si Carlos pide una marca para ese video). Sin música ni efectos: eso lo pone Carlos en la edición.

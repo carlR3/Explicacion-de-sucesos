@@ -73,5 +73,6 @@ export type Guion = {
   escenas: Escena[];
   marca?: Marca;
   duracionVoz: number;
-  cierre?: number; // segundos de la placa final
+  cierre?: number; // segundos de la placa final (sin marca: la última escena se queda ese rato)
+  subtitulos?: "caja" | "karaoke"; // caja oscura con claves en cian (por defecto) o karaoke con selección azul
 };

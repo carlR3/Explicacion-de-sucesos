@@ -140,6 +140,70 @@ export function texturaBrillo() {
   return _brillo;
 }
 
+// Nube esponjosa: varias bolas suaves encimadas, con la panza un poco más oscura (sombreado de abajo)
+const _nubes: Record<number, THREE.Texture> = {};
+export function texturaNube(semilla = 1) {
+  if (_nubes[semilla]) return _nubes[semilla];
+  const cv = document.createElement("canvas");
+  cv.width = 512;
+  cv.height = 256;
+  const c = cv.getContext("2d")!;
+  const r = azar(semilla * 31 + 5);
+  const bolas: [number, number, number][] = [];
+  const n = 9 + Math.floor(r() * 5);
+  for (let i = 0; i < n; i++) {
+    const x = 90 + r() * 330, rad = 38 + r() * 62 * (1 - Math.abs(x - 256) / 300);
+    bolas.push([x, 170 - rad * (0.35 + r() * 0.5), rad]);
+  }
+  for (const [x, y, rad] of bolas) {
+    const g = c.createRadialGradient(x, y - rad * 0.25, rad * 0.1, x, y, rad);
+    g.addColorStop(0, "rgba(255,255,255,1)");
+    g.addColorStop(0.6, "rgba(255,255,255,0.85)");
+    g.addColorStop(1, "rgba(255,255,255,0)");
+    c.fillStyle = g;
+    c.beginPath();
+    c.arc(x, y, rad, 0, Math.PI * 2);
+    c.fill();
+  }
+  // panza plana y un poco gris
+  c.globalCompositeOperation = "source-atop";
+  const p = c.createLinearGradient(0, 90, 0, 200);
+  p.addColorStop(0, "rgba(120,130,160,0)");
+  p.addColorStop(1, "rgba(120,130,160,0.45)");
+  c.fillStyle = p;
+  c.fillRect(0, 0, 512, 256);
+  c.globalCompositeOperation = "destination-out";
+  const f = c.createLinearGradient(0, 168, 0, 200);
+  f.addColorStop(0, "rgba(0,0,0,0)");
+  f.addColorStop(1, "rgba(0,0,0,1)");
+  c.fillStyle = f;
+  c.fillRect(0, 168, 512, 88);
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  _nubes[semilla] = tex;
+  return tex;
+}
+
+// Humo / polvo: mancha suave irregular
+let _humo: THREE.Texture | null = null;
+export function texturaHumo() {
+  if (_humo) return _humo;
+  const cv = document.createElement("canvas");
+  cv.width = cv.height = 128;
+  const c = cv.getContext("2d")!;
+  const r = azar(77);
+  for (let i = 0; i < 14; i++) {
+    const x = 34 + r() * 60, y = 34 + r() * 60, rad = 18 + r() * 26;
+    const g = c.createRadialGradient(x, y, 0, x, y, rad);
+    g.addColorStop(0, "rgba(255,255,255,0.32)");
+    g.addColorStop(1, "rgba(255,255,255,0)");
+    c.fillStyle = g;
+    c.fillRect(0, 0, 128, 128);
+  }
+  _humo = new THREE.CanvasTexture(cv);
+  return _humo;
+}
+
 // Sombra suave redonda (para debajo de personas y objetos)
 let _sombra: THREE.Texture | null = null;
 export function texturaSombra() {

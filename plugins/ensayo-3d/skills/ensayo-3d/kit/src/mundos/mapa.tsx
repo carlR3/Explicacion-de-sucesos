@@ -131,6 +131,66 @@ export const Mapa: React.FC<{ a: Ambiente; o: MapaOpciones & Record<string, any>
     mar.repeat.set(6, 6);
   }
 
+  // agua bajita: las costas dibujadas y difuminadas en un lienzo encima del mar (turquesa que se va a azul)
+  const bajito = useLienzo(
+    300,
+    400,
+    (c) => {
+      // tierra en blanco a baja resolución → difuminado a mano (caja 3 pasadas) → turquesa que se va a transparente
+      const W = 300, H = 400;
+      const px = (x: number) => ((x + 60) * W) / 120, py = (y: number) => ((y + 80) * H) / 160;
+      c.fillStyle = "#fff";
+      c.beginPath();
+      for (const pa of paises)
+        for (const poli of pa.anillos) {
+          const ext = poli[0];
+          if (!ext || ext.length < 3) continue;
+          c.moveTo(px(ext[0][0]), py(ext[0][1]));
+          for (const q of ext) c.lineTo(px(q[0]), py(q[1]));
+          c.closePath();
+        }
+      c.fill();
+      const img = c.getImageData(0, 0, W, H);
+      const base = new Float32Array(W * H);
+      for (let i = 0; i < W * H; i++) base[i] = img.data[i * 4 + 3] / 255;
+      const borrosa = (src: Float32Array, rad: number) => {
+        let a = src.slice(), b = new Float32Array(W * H);
+        for (let pasada = 0; pasada < 3; pasada++) {
+          for (let y = 0; y < H; y++) {
+            let suma = 0;
+            for (let x = -rad; x <= rad; x++) suma += a[y * W + Math.min(W - 1, Math.max(0, x))];
+            for (let x = 0; x < W; x++) {
+              b[y * W + x] = suma / (2 * rad + 1);
+              suma += a[y * W + Math.min(W - 1, x + rad + 1)] - a[y * W + Math.max(0, x - rad)];
+            }
+          }
+          for (let x = 0; x < W; x++) {
+            let suma = 0;
+            for (let y = -rad; y <= rad; y++) suma += b[Math.min(H - 1, Math.max(0, y)) * W + x];
+            for (let y = 0; y < H; y++) {
+              a[y * W + x] = suma / (2 * rad + 1);
+              suma += b[Math.min(H - 1, y + rad + 1) * W + x] - b[Math.max(0, y - rad) * W + x];
+            }
+          }
+        }
+        return a;
+      };
+      const ancho = borrosa(base, 6), angosto = borrosa(base, 2);
+      for (let i = 0; i < W * H; i++) {
+        const w = Math.min(1, ancho[i] * 2.3), n = Math.min(1, angosto[i] * 2);
+        const al = Math.max(w * 0.78, n * 0.92);
+        const k = n; // pegado a la costa: más claro
+        img.data[i * 4] = 40 + 70 * k;
+        img.data[i * 4 + 1] = 180 + 50 * k;
+        img.data[i * 4 + 2] = 205 + 15 * k;
+        img.data[i * 4 + 3] = al * 255;
+      }
+      c.clearRect(0, 0, W, H);
+      c.putImageData(img, 0, 0);
+    },
+    [paises, o.bajito],
+  );
+
   const resaltados = new Map((o.resaltar ?? []).map((r) => [PAISES[r.pais], r]));
   return (
     <group>
@@ -138,8 +198,14 @@ export const Mapa: React.FC<{ a: Ambiente; o: MapaOpciones & Record<string, any>
         <planeGeometry args={[400, 400]} />
         <meshStandardMaterial key={mar ? (mar as any).uuid : "sin-textura"} map={mar} color="#ffffff" roughness={0.65} metalness={0.1} />
       </mesh>
+      {bajito && o.bajito !== false ? (
+        <mesh rotation-x={-Math.PI / 2} position={[0, -0.005, 0]}>
+          <planeGeometry args={[120, 160]} />
+          <meshBasicMaterial key={bajito.uuid} map={bajito} transparent depthWrite={false} toneMapped={false} />
+        </mesh>
+      ) : null}
       {paises.map((p, i) => (
-        <PaisMalla key={i} p={p} t={t} r={resaltados.get(p.nombre)} colorTierra={o.colorTierra} />
+        <PaisMalla key={i} p={p} t={t} r={resaltados.get(p.nombre)} colorTierra={o.colorTierra} relieve={o.relieve !== false && !o.colorTierra} />
       ))}
       {(o.marcadores ?? []).map((m, i) => {
         const ll = m.lugar ? LUGARES[m.lugar.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()] : [m.lon!, m.lat!];
@@ -186,7 +252,67 @@ export const NOMBRES_ES: Record<string, string> = {
   gb: "REINO UNIDO", ru: "RUSIA", ua: "UCRANIA", cn: "CHINA", il: "ISRAEL", ir: "IRÁN", tt: "TRINIDAD Y TOBAGO", bs: "BAHAMAS",
 };
 
-const PaisMalla: React.FC<{ p: Pais; t: number; r?: { color?: string; bandera?: boolean; aparece?: number; sube?: number; brillo?: boolean; pais: string }; colorTierra?: string }> = ({ p, t, r, colorTierra }) => {
+// Terreno con relieve (verde, oliva y café con crestas claras) que se repite sin costura por todo el mapa
+let _relieve: { color: THREE.Texture; bump: THREE.Texture } | null = null;
+function texturaRelieve() {
+  if (_relieve) return _relieve;
+  const N = 512;
+  const alturas = new Float32Array(N * N);
+  const r = azar(12);
+  const octavas = [8, 16, 32, 64];
+  const pesos = [0.5, 0.27, 0.15, 0.08];
+  for (let o = 0; o < octavas.length; o++) {
+    const L = octavas[o];
+    const rej = Array.from({ length: L * L }, () => r());
+    const val = (i: number, j: number) => rej[((j % L) + L) % L * L + (((i % L) + L) % L)];
+    for (let y = 0; y < N; y++)
+      for (let x = 0; x < N; x++) {
+        const fx = (x / N) * L, fy = (y / N) * L;
+        const i = Math.floor(fx), j = Math.floor(fy);
+        const u = fx - i, v = fy - j;
+        const su = u * u * (3 - 2 * u), sv = v * v * (3 - 2 * v);
+        const a = val(i, j) + (val(i + 1, j) - val(i, j)) * su;
+        const b = val(i, j + 1) + (val(i + 1, j + 1) - val(i, j + 1)) * su;
+        alturas[y * N + x] += (a + (b - a) * sv) * pesos[o];
+      }
+  }
+  const cv = document.createElement("canvas"), cb = document.createElement("canvas");
+  cv.width = cv.height = cb.width = cb.height = N;
+  const c = cv.getContext("2d")!, c2 = cb.getContext("2d")!;
+  const img = c.createImageData(N, N), img2 = c2.createImageData(N, N);
+  const verdeBajo = [74, 128, 62], verde = [96, 146, 70], oliva = [138, 140, 78], cafe = [150, 118, 78], cresta = [196, 178, 140];
+  const mez = (a: number[], b: number[], k: number) => a.map((x, i) => x + (b[i] - x) * k);
+  for (let y = 0; y < N; y++)
+    for (let x = 0; x < N; x++) {
+      const h = alturas[y * N + x];
+      // relieve: diferencia con el vecino de arriba-izquierda (luz que viene de allá)
+      const h2 = alturas[((y + N - 2) % N) * N + ((x + N - 2) % N)];
+      const luz = Math.max(-1, Math.min(1, (h - h2) * 9));
+      const k = Math.max(0, Math.min(1, (h - 0.3) / 0.45));
+      let col = k < 0.35 ? mez(verdeBajo, verde, k / 0.35) : k < 0.6 ? mez(verde, oliva, (k - 0.35) / 0.25) : k < 0.85 ? mez(oliva, cafe, (k - 0.6) / 0.25) : mez(cafe, cresta, (k - 0.85) / 0.15);
+      col = col.map((v) => v * (1 + luz * 0.28));
+      const q = (y * N + x) * 4;
+      img.data[q] = col[0];
+      img.data[q + 1] = col[1];
+      img.data[q + 2] = col[2];
+      img.data[q + 3] = 255;
+      const g = Math.max(0, Math.min(255, h * 255));
+      img2.data[q] = img2.data[q + 1] = img2.data[q + 2] = g;
+      img2.data[q + 3] = 255;
+    }
+  c.putImageData(img, 0, 0);
+  c2.putImageData(img2, 0, 0);
+  const color = new THREE.CanvasTexture(cv), bump = new THREE.CanvasTexture(cb);
+  color.colorSpace = THREE.SRGBColorSpace;
+  for (const tx of [color, bump]) {
+    tx.wrapS = tx.wrapT = THREE.RepeatWrapping;
+    tx.repeat.set(1 / 9, 1 / 9);
+  }
+  _relieve = { color, bump };
+  return _relieve;
+}
+
+const PaisMalla: React.FC<{ p: Pais; t: number; r?: { color?: string; bandera?: boolean; aparece?: number; sube?: number; brillo?: boolean; pais: string }; colorTierra?: string; relieve?: boolean }> = ({ p, t, r, colorTierra, relieve }) => {
   const { geo, costa } = useMemo(() => {
     const formas: THREE.Shape[] = [];
     const costa: THREE.BufferGeometry[] = [];
@@ -215,14 +341,15 @@ const PaisMalla: React.FC<{ p: Pais; t: number; r?: { color?: string; bandera?: 
   }, [tex, p]);
   const kr = r ? (r.aparece === undefined ? 1 : suave(progreso(t, r.aparece, r.aparece + 0.6))) : 0;
   const sube = r?.sube ? rebote(progreso(t, r.sube, r.sube + 0.6)) * 0.5 : 0;
-  const base = new THREE.Color(colorTierra ?? C.tierra);
-  const color = r?.color ? base.clone().lerp(new THREE.Color(r.color), kr) : base;
+  const base = new THREE.Color(relieve ? "#ffffff" : colorTierra ?? C.tierra);
+  const color = r?.color ? base.clone().lerp(new THREE.Color(r.color), kr * (relieve ? 0.8 : 1)) : base;
   const mats = useMemo(() => {
-    const tapa = new THREE.MeshStandardMaterial({ color: color, roughness: 0.9 });
-    const lado = new THREE.MeshStandardMaterial({ color: color.clone().multiplyScalar(0.6), roughness: 0.9 });
+    const rel = relieve ? texturaRelieve() : null;
+    const tapa = new THREE.MeshStandardMaterial({ color: color, roughness: 0.92, map: rel?.color ?? null, bumpMap: rel?.bump ?? null, bumpScale: 2.5 });
+    const lado = new THREE.MeshStandardMaterial({ color: relieve ? new THREE.Color("#6b5a3e") : color.clone().multiplyScalar(0.6), roughness: 0.9 });
     return [tapa, lado];
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [color.getHex()]);
+  }, [color.getHex(), relieve]);
   if (texPais && kr > 0) {
     mats[0].map = texPais;
     mats[0].color.set("#ffffff").lerp(base, 1 - kr);
@@ -233,7 +360,7 @@ const PaisMalla: React.FC<{ p: Pais; t: number; r?: { color?: string; bandera?: 
       <mesh geometry={geo} rotation-x={-Math.PI / 2} material={mats} />
       {costa.map((g, i) => (
         <mesh key={i} geometry={g} position={[0, 0.235, 0]}>
-          <meshBasicMaterial color={C.costa} transparent opacity={i % 2 === 0 ? 0.9 : 0.22} depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide} />
+          <meshBasicMaterial color={C.costa} transparent opacity={i % 2 === 0 ? 0.7 : 0.2} depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide} />
         </mesh>
       ))}
       {r?.brillo && kr > 0 ? (

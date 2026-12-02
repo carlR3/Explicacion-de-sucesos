@@ -8,10 +8,10 @@ MODELOS="$HOME/modelos"
 MODELO="sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8"
 
 mkdir -p "$DEST" "$DEST/proyectos" "$DEST/public/voz" "$DEST/public/marca"
-# motor y herramientas (se actualizan siempre desde la skill; los proyectos, voces y logos no se tocan)
+# motor y herramientas (se actualizan siempre desde la skill; los proyectos y las voces no se tocan).
+# El video sale sin logo; public/marca queda vacía por si algún día se pide uno.
 cp -r "$KIT/src" "$KIT/herramientas" "$KIT/package.json" "$KIT/tsconfig.json" "$DEST/"
 cp -r "$KIT/public/fuentes" "$KIT/public/banderas" "$DEST/public/"
-cp -n "$KIT/public/marca/"* "$DEST/public/marca/" 2>/dev/null || true
 mkdir -p "$DEST/ejemplos" && cp -r "$KIT/ejemplos/." "$DEST/ejemplos/" 2>/dev/null || true
 
 cd "$DEST"

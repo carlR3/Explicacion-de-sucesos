@@ -3,14 +3,18 @@ import * as THREE from "three";
 import { Ambiente, C, FACHADAS } from "../estilo";
 import { azar, V3 } from "../util";
 import { Brillos, Montanas } from "./base";
+import { FACHADAS_VIVAS, Mercado } from "./mercado";
 
 // Calle de barrio que se pierde a lo lejos: casas a los dos lados, postes con cables, faroles, montaña al fondo.
-// opciones: largo, ancho, banderines (fiesta), peligro (oscura y vacía), ventanas (0-1), colmados (letreros)
+// opciones: largo, ancho, banderines (fiesta), peligro (oscura y vacía), ventanas (0-1), colmados (letreros),
+// mercado (fachadas vivas, toldos rayados, puestos con frutas, telas colgadas, calle de tierra), tierra (calle sin asfaltar)
 export const Calle: React.FC<{ a: Ambiente; o?: Record<string, any>; t: number }> = ({ a, o = {}, t }) => {
   const largo = o.largo ?? 90;
   const anchoCalle = o.ancho ?? 8;
   const acera = 2.2;
   const r = useMemo(() => azar(o.semilla ?? 21), [o.semilla]);
+  const paleta = o.mercado || o.vivos ? FACHADAS_VIVAS : FACHADAS;
+  const tierra = o.tierra ?? !!o.mercado;
 
   const casas = useMemo(() => {
     const out: { x: number; z: number; w: number; h: number; d: number; color: string; lado: number; techo: boolean }[] = [];
@@ -20,12 +24,12 @@ export const Calle: React.FC<{ a: Ambiente; o?: Record<string, any>; t: number }
         const w = 3.2 + r() * 3.5;
         const h = 2.8 + r() * (r() < 0.3 ? 4.5 : 1.8);
         const d = 4 + r() * 3;
-        out.push({ x: lado * (anchoCalle / 2 + acera + d / 2), z: z - w / 2, w, h, d, color: FACHADAS[Math.floor(r() * FACHADAS.length)], lado, techo: r() < 0.25 });
+        out.push({ x: lado * (anchoCalle / 2 + acera + d / 2), z: z - w / 2, w, h, d, color: paleta[Math.floor(r() * paleta.length)], lado, techo: r() < 0.25 });
         z -= w + 0.08 + (r() < 0.12 ? 1.5 : 0);
       }
     }
     return out;
-  }, [largo, anchoCalle, r]);
+  }, [largo, anchoCalle, r, paleta]);
 
   const ventanas = useMemo(() => {
     const prob = o.ventanas ?? a.ventanas;
@@ -151,9 +155,10 @@ export const Calle: React.FC<{ a: Ambiente; o?: Record<string, any>; t: number }
       </mesh>
       <mesh rotation-x={-Math.PI / 2} position={[0, 0.0, -largo / 2 + 3]}>
         <planeGeometry args={[anchoCalle, largo + 10]} />
-        <meshStandardMaterial color={C.asfalto} roughness={0.95} />
+        <meshStandardMaterial color={tierra ? "#a07e5a" : C.asfalto} roughness={0.95} />
       </mesh>
-      {raya.map((z) => (
+      {o.mercado ? <Mercado casas={casas} anchoCalle={anchoCalle} acera={acera} t={t} /> : null}
+      {tierra ? null : raya.map((z) => (
         <mesh key={z} rotation-x={-Math.PI / 2} position={[0, 0.012, z]}>
           <planeGeometry args={[0.18, 1.8]} />
           <meshStandardMaterial color={C.linea} emissive={C.linea} emissiveIntensity={0.15} />
@@ -161,8 +166,8 @@ export const Calle: React.FC<{ a: Ambiente; o?: Record<string, any>; t: number }
       ))}
       {[-1, 1].map((l) => (
         <mesh key={l} position={[l * (anchoCalle / 2 + acera / 2), 0.08, -largo / 2 + 3]}>
-          <boxGeometry args={[acera, 0.16, largo + 10]} />
-          <meshStandardMaterial color={C.acera} roughness={1} />
+          <boxGeometry args={[acera, tierra ? 0.04 : 0.16, largo + 10]} />
+          <meshStandardMaterial color={tierra ? "#8f6f4f" : C.acera} roughness={1} />
         </mesh>
       ))}
       {/* casas */}

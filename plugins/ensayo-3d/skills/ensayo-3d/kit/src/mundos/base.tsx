@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { Ambiente } from "../estilo";
-import { azar, texturaBrillo } from "../util";
+import { azar, texturaBrillo, texturaNube } from "../util";
 
 // Cielo: esfera con degradado (arriba / medio / horizonte), sol o luna con halo, y estrellas de noche
 export const Cielo: React.FC<{ a: Ambiente; astroDir?: [number, number, number] }> = ({ a, astroDir }) => {
@@ -63,10 +63,43 @@ export const Cielo: React.FC<{ a: Ambiente; astroDir?: [number, number, number] 
   );
 };
 
+// Nubes esponjosas lejos (siempre de frente a la cámara), se mueven despacito
+export const Nubes: React.FC<{ a: Ambiente; t: number }> = ({ a, t }) => {
+  const lista = useMemo(() => {
+    if (!a.nubes) return [];
+    const r = azar(23);
+    const n = a.nubes.cantidad ?? 12;
+    return Array.from({ length: n }, (_, i) => {
+      const ang = -Math.PI / 2 + (r() - 0.5) * Math.PI * 1.5; // casi todas delante
+      const elev = 0.05 + Math.pow(r(), 1.4) * 0.32 * (a.nubes!.alto ?? 1);
+      const rad = 300;
+      const ancho = 90 + r() * 120;
+      return { ang, elev, rad, ancho, alto: ancho * (0.38 + r() * 0.14), sem: 1 + (i % 5), vel: 0.0006 + r() * 0.0008 };
+    });
+  }, [a]);
+  if (!a.nubes) return null;
+  return (
+    <group>
+      {lista.map((q, i) => {
+        const ang = q.ang + t * q.vel;
+        const y = Math.sin(q.elev) * q.rad;
+        const h = Math.cos(q.elev) * q.rad;
+        return (
+          <sprite key={i} position={[Math.cos(ang) * h, y, Math.sin(ang) * h]} scale={[q.ancho, q.alto, 1]} renderOrder={-9}>
+            <spriteMaterial map={texturaNube(q.sem)} color={a.nubes!.color} transparent opacity={a.nubes!.opacidad ?? 0.8} fog={false} depthWrite={false} />
+          </sprite>
+        );
+      })}
+    </group>
+  );
+};
+
 export const Luces: React.FC<{ a: Ambiente; fuerza?: number }> = ({ a, fuerza = 1 }) => (
   <group>
     <hemisphereLight args={[a.hemiCielo, a.hemiSuelo, a.hemiFuerza * fuerza]} />
     <directionalLight position={[a.luzDir[0] * 50, a.luzDir[1] * 50, a.luzDir[2] * 50]} color={a.luz} intensity={a.luzFuerza * fuerza} />
+    {/* relleno suave desde el lado de la cámara: con el sol de frente (contraluz) la gente no queda negra */}
+    <directionalLight position={[-a.luzDir[0] * 30 + 8, 22, Math.abs(a.luzDir[2]) * 30 + 10]} color={a.hemiCielo} intensity={(a.luzDir[2] < -0.2 ? 0.75 : 0.35) * fuerza} />
     <ambientLight intensity={0.12 * fuerza} />
   </group>
 );

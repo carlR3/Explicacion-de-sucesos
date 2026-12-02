@@ -27,6 +27,8 @@ export type Ambiente = {
   astroColor?: string;
   estrellas?: boolean;
   ventanas: number; // probabilidad de ventana encendida
+  nubes?: { color: string; cantidad?: number; opacidad?: number; alto?: number }; // nubes esponjosas en el cielo
+  vineta?: number; // oscurecido de las orillas (0-1)
 };
 
 export const AMBIENTES: Record<string, Ambiente> = {
@@ -45,6 +47,7 @@ export const AMBIENTES: Record<string, Ambiente> = {
     astro: "sol",
     astroColor: "#ffd29a",
     ventanas: 0.55,
+    nubes: { color: "#ff9f8a", cantidad: 12, opacidad: 0.6, alto: 0.8 },
   },
   noche: {
     cielo: ["#050817", "#0d1736", "#2b3d72"],
@@ -64,8 +67,8 @@ export const AMBIENTES: Record<string, Ambiente> = {
     ventanas: 0.7,
   },
   dia: {
-    cielo: ["#3f78c4", "#8db6e6", "#e9e3d4"],
-    niebla: "#d8d4c6",
+    cielo: ["#2a74d0", "#79b6ee", "#d6e9f4"],
+    niebla: "#c9dceb",
     nieblaCerca: 30,
     nieblaLejos: 170,
     luz: "#fff3dc",
@@ -76,6 +79,7 @@ export const AMBIENTES: Record<string, Ambiente> = {
     hemiFuerza: 1.0,
     suelo: "#d9c9a3",
     ventanas: 0.0,
+    nubes: { color: "#ffffff", cantidad: 14, opacidad: 0.95 },
   },
   oscuro: {
     cielo: ["#030305", "#0a080d", "#1a1312"],
@@ -134,6 +138,42 @@ export const AMBIENTES: Record<string, Ambiente> = {
     astro: "sol",
     astroColor: "#fff0d0",
     ventanas: 0.25,
+    nubes: { color: "#ffc9b8", cantidad: 12, opacidad: 0.65 },
+  },
+  // desierto / polvo: todo dorado y lavado (convoyes, caminos de tierra, frontera)
+  polvo: {
+    cielo: ["#5f4f6a", "#c4967a", "#f3c999"],
+    niebla: "#dcb48c",
+    nieblaCerca: 6,
+    nieblaLejos: 85,
+    luz: "#ffd9a8",
+    luzFuerza: 1.7,
+    luzDir: [0.3, 0.3, -1],
+    hemiCielo: "#f2d4b4",
+    hemiSuelo: "#8a6a50",
+    hemiFuerza: 1.05,
+    suelo: "#c9a878",
+    astro: "sol",
+    astroColor: "#fff0d0",
+    ventanas: 0.1,
+  },
+  // ocaso morado: el final de los videos de la referencia (cielo violeta arriba, naranja abajo)
+  ocaso: {
+    cielo: ["#2b2152", "#7b3f73", "#ff9a55"],
+    niebla: "#7a4a6a",
+    nieblaCerca: 22,
+    nieblaLejos: 140,
+    luz: "#ffad70",
+    luzFuerza: 1.5,
+    luzDir: [0.0, 0.25, -1],
+    hemiCielo: "#a58ad8",
+    hemiSuelo: "#4a2a3a",
+    hemiFuerza: 0.95,
+    suelo: "#4a3442",
+    astro: "sol",
+    astroColor: "#ffd6a0",
+    ventanas: 0.6,
+    nubes: { color: "#ff9d8f", cantidad: 10, opacidad: 0.55, alto: 0.7 },
   },
 };
 

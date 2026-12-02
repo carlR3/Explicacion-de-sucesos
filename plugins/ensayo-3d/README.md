@@ -4,16 +4,20 @@ Hace videos verticales (9:16, 1080×1920) al estilo de los videos de Fe y Polít
 
 - **Guion con gancho:** arranca con una pregunta o una contradicción, trae cifras concretas, un detonante, una cita, un giro al final y cierra con «Envíaselo a ese amigo que…».
 - **Una metáfora en 3D por frase:**
+  - protagonistas de luz que brillan entre la gente y personas que caminan de verdad;
+  - calles de mercado con toldos rayados y puestos de frutas;
+  - la ciudad vista desde arriba, con las calles que se pintan de rojo;
   - velas por muertos;
-  - multitudes que se cuentan;
-  - mapas reales con la costa que brilla, rutas y manchas que se esparcen;
+  - multitudes que se cuentan y celebran;
+  - mapas reales con relieve, agua turquesa en la costa, rutas y manchas que se esparcen;
+  - fuego con humo negro, convoyes con los faros encendidos, celulares con mensajes;
   - calendarios, balanzas, barras, urnas, dinero, documentos con sello;
   - helicópteros, blindados, aviones, cárceles;
   - personas reales solo en silueta.
 - **Cifras en pastillas** que cuentan al ritmo de la voz.
-- **Subtítulos tipo karaoke** arriba, con cajita azul en las cifras y palabras clave.
-- **Logo de agua** abajo y placa final de 3 segundos.
-- **Sin música ni efectos de sonido**: eso se pone en la edición.
+- **Cielos con nubes, luz cálida y colores vivos**: día, atardecer, ocaso, noche y desierto con polvo.
+- **Subtítulos en cajita oscura** arriba, con las cifras y palabras clave en cian.
+- **Sin logo**, sin música y sin efectos de sonido: eso se pone en la edición.
 
 **Cómo se usa:** pídele a Claude un video «como esos» sobre un tema, o mándale el audio de la voz.
 

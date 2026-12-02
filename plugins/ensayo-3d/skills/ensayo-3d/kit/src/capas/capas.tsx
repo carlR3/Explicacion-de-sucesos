@@ -11,7 +11,7 @@ type Trozo = { palabras: (Palabra & { i: number })[]; ini: number; fin: number; 
 const MAX_LINEA = 24; // letras por línea
 const MAX_PALABRAS = 7;
 
-export function trozos(palabras: Palabra[]): Trozo[] {
+export function trozos(palabras: Palabra[], maxLinea = MAX_LINEA, maxPalabras = MAX_PALABRAS, lineasMax = 2): Trozo[] {
   const out: Trozo[] = [];
   let cur: (Palabra & { i: number })[] = [];
   const cerrar = () => {
@@ -21,7 +21,7 @@ export function trozos(palabras: Palabra[]): Trozo[] {
     const lineas: number[][] = [[]];
     let largo = 0;
     cur.forEach((p, k) => {
-      if (total > MAX_LINEA && largo > total / 2 - 2 && lineas.length === 1) {
+      if (lineasMax > 1 && total > maxLinea && largo > total / 2 - 2 && lineas.length === 1) {
         lineas.push([]);
         largo = 0;
       }
@@ -33,7 +33,7 @@ export function trozos(palabras: Palabra[]): Trozo[] {
   };
   palabras.forEach((p, i) => {
     const largo = cur.reduce((s, q) => s + q.t.length + 1, 0) + p.t.length;
-    if (cur.length && (largo > MAX_LINEA * 2 - 4 || cur.length >= MAX_PALABRAS)) cerrar();
+    if (cur.length && (largo > (lineasMax > 1 ? maxLinea * 2 - 4 : maxLinea) || cur.length >= maxPalabras)) cerrar();
     cur.push({ ...p, i });
     if (/[.?!:;…»]$/.test(p.t) || (/,$/.test(p.t) && cur.length >= 3)) cerrar();
   });
@@ -45,7 +45,59 @@ export function trozos(palabras: Palabra[]): Trozo[] {
 
 const esNumero = (s: string) => /\d/.test(s);
 
-export const Subtitulos: React.FC<{ palabras: Palabra[]; claves?: string[]; hasta: number }> = ({ palabras, claves = [], hasta }) => {
+// Subtítulo en cajita oscura translúcida (frases cortas de 2-4 palabras, las claves y cifras en cian).
+// Es el estilo por defecto; «karaoke» deja el de antes (palabra por palabra con la cajita azul de selección).
+const CIAN = "#3fd4ff";
+const SubtitulosCaja: React.FC<{ palabras: Palabra[]; claves?: string[]; hasta: number }> = ({ palabras, claves = [], hasta }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const lista = React.useMemo(() => trozos(palabras, 22, 4, 1), [palabras]);
+  const clavesN = React.useMemo(() => new Set(claves.flatMap((c) => c.split(/\s+/)).map(normal)), [claves]);
+  if (t > hasta) return null;
+  const tr = lista.find((x) => t >= x.ini - 0.06 && t < x.fin + 0.2);
+  if (!tr) return null;
+  const entra = suave(progreso(t, tr.ini - 0.06, tr.ini + 0.1));
+  const sale = 1 - progreso(t, tr.fin + 0.05, tr.fin + 0.2);
+  const k = Math.min(entra, sale);
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top: Y_SUBTITULO - 40, display: "flex", justifyContent: "center", opacity: k }}>
+      <div
+        style={{
+          display: "flex",
+          gap: "0 13px",
+          fontFamily: LETRA,
+          fontSize: 47,
+          fontWeight: 800,
+          lineHeight: 1.12,
+          letterSpacing: -0.2,
+          padding: "9px 22px 11px",
+          borderRadius: 18,
+          background: "rgba(16,20,34,0.62)",
+          border: "1.5px solid rgba(255,255,255,0.10)",
+          boxShadow: "0 8px 26px rgba(0,0,0,0.28)",
+          transform: `translateY(${(1 - entra) * 10}px) scale(${0.97 + 0.03 * entra})`,
+          maxWidth: 940,
+        }}
+      >
+        {tr.palabras.map((p, i) => {
+          const resalte = esNumero(p.t) || clavesN.has(normal(p.t));
+          const ya = t >= p.ini - 0.04;
+          return (
+            <span key={i} style={{ color: resalte ? CIAN : C.blanco, opacity: ya ? 1 : 0.38, textShadow: resalte ? "0 0 18px rgba(63,212,255,0.45)" : "0 2px 6px rgba(0,0,0,0.35)" }}>
+              {p.t}
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+export const Subtitulos: React.FC<{ palabras: Palabra[]; claves?: string[]; hasta: number; estilo?: "caja" | "karaoke" }> = (props) =>
+  (props.estilo ?? "caja") === "caja" ? <SubtitulosCaja {...props} /> : <SubtitulosKaraoke {...props} />;
+
+const SubtitulosKaraoke: React.FC<{ palabras: Palabra[]; claves?: string[]; hasta: number }> = ({ palabras, claves = [], hasta }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -231,4 +283,14 @@ export const Fuentes: React.FC = () => (
     @font-face { font-family: Montserrat; font-weight: 700; src: url(${staticFile("fuentes/montserrat-latin-ext-700-normal.woff2")}) format('woff2'); unicode-range: U+0100-02AF, U+1E00-1E9F; }
     @font-face { font-family: Montserrat; font-weight: 800; src: url(${staticFile("fuentes/montserrat-latin-ext-800-normal.woff2")}) format('woff2'); unicode-range: U+0100-02AF, U+1E00-1E9F; }
   `}</style>
+);
+
+// Viñeta suave: oscurece un poco las orillas y le da el acabado de cine de la referencia
+export const Vineta: React.FC<{ fuerza?: number }> = ({ fuerza = 0.42 }) => (
+  <AbsoluteFill
+    style={{
+      pointerEvents: "none",
+      background: `radial-gradient(ellipse 78% 62% at 50% 46%, rgba(0,0,0,0) 55%, rgba(0,0,0,${fuerza * 0.55}) 82%, rgba(0,0,0,${fuerza}) 100%)`,
+    }}
+  />
 );

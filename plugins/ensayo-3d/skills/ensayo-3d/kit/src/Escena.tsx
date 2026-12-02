@@ -6,13 +6,13 @@ import * as THREE from "three";
 import { AMBIENTES } from "./estilo";
 import type { Escena as EscenaT } from "./tipos";
 import { aPantalla, camaraDe, camaraThree, estadoCamara } from "./camara";
-import { Cielo, Luces, Niebla } from "./mundos/base";
+import { Cielo, Luces, Niebla, Nubes } from "./mundos/base";
 import { MUNDOS } from "./mundos";
 import { ELEMENTOS } from "./elementos";
 import { PastillaCifra, PastillaEtiqueta, valorCifra } from "./capas/capas";
 import { progreso, rebote } from "./util";
 
-const NIEBLA_MUNDO: Record<string, [number, number]> = { mapa: [300, 900], mesa: [80, 300], escenario: [30, 140], vacio: [40, 200] };
+const NIEBLA_MUNDO: Record<string, [number, number]> = { barrio: [70, 260], mapa: [300, 900], mesa: [80, 300], escenario: [30, 140], vacio: [40, 200] };
 
 const ControlCamara: React.FC<{ e: EscenaT; t: number }> = ({ e, t }) => {
   const { camera } = useThree();
@@ -39,7 +39,7 @@ export const Escena: React.FC<{ e: EscenaT }> = ({ e }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const t = e.ini + frame / fps; // tiempo absoluto del video
-  const porDefecto = e.mundo === "mapa" ? "mapa" : e.mundo === "escenario" ? "escenario" : "atardecer";
+  const porDefecto = e.mundo === "mapa" ? "mapa" : e.mundo === "escenario" ? "escenario" : e.mundo === "barrio" ? "dia" : "atardecer";
   const a = { ...(AMBIENTES[e.ambiente ?? porDefecto] ?? AMBIENTES.atardecer), ...(e.opciones?.ambiente ?? {}) };
   // los mundos de cerca no llevan niebla (se veía todo lavado)
   const niebla = NIEBLA_MUNDO[e.mundo];
@@ -52,6 +52,7 @@ export const Escena: React.FC<{ e: EscenaT }> = ({ e }) => {
         <ControlCamara e={e} t={t} />
         <Niebla a={a} cerca={e.opciones?.nieblaCerca ?? niebla?.[0]} lejos={e.opciones?.nieblaLejos ?? niebla?.[1]} />
         <Cielo a={a} />
+        {e.mundo !== "mapa" && e.opciones?.nubes !== false ? <Nubes a={a} t={t} /> : null}
         <Luces a={a} fuerza={e.opciones?.luz ?? 1} />
         <Mundo a={a} o={e.opciones ?? {}} t={t} e={e} />
         {(e.elementos ?? []).map((el, i) => {

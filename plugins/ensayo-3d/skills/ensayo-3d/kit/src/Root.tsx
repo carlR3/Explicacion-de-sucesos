@@ -4,7 +4,7 @@ import { Ensayo } from "./Ensayo";
 import type { Guion } from "./tipos";
 import { FPS } from "./estilo";
 
-const vacio: Guion = { palabras: [], escenas: [], duracionVoz: 3, cierre: 3 };
+const vacio: Guion = { palabras: [], escenas: [], duracionVoz: 3, cierre: 0.5 };
 
 export const Root: React.FC = () => (
   <Composition
@@ -22,7 +22,7 @@ export const Root: React.FC = () => (
         const r = await fetch(staticFile((props as any).archivo));
         g = { ...(await r.json()), ...(props as any) };
       }
-      const total = g.duracionVoz + 0.35 + (g.cierre ?? 3);
+      const total = g.duracionVoz + 0.35 + (g.cierre ?? (g.marca ? 3 : 0.5));
       return { durationInFrames: Math.max(30, Math.round(total * FPS)), props: g as any };
     }}
   />

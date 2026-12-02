@@ -1,9 +1,11 @@
 import React from "react";
-import { Multitud, Silueta } from "./personas";
+import { Silueta } from "./personas";
+import { Multitud } from "./multitud";
 import { Velas } from "./velas";
 import { Bandera } from "./bandera";
 import { Avion, Balanza, Barras, Blindado, Bloques, Calendario, Carcel, Casa, Dinero, Documento, Edificio, Helicoptero, Luz, Pancarta, Urna } from "./objetos";
 import { Letrero3D, Rotulo } from "./letrero";
+import { Celular, Fuego } from "./efectos";
 
 // tipo de elemento en el guion → pieza 3D. Todas reciben t (segundos) y k (0-1: entrando/saliendo).
 export const ELEMENTOS: Record<string, React.FC<any>> = {
@@ -26,6 +28,9 @@ export const ELEMENTOS: Record<string, React.FC<any>> = {
   casa: Casa,
   luz: Luz,
   pancarta: Pancarta,
+  fuego: Fuego,
+  humo: (p) => <Fuego {...p} llamas={false} brasas={false} />,
+  celular: Celular,
   letrero: (p) => <Letrero3D texto={p.texto} p={p.en ?? [0, 2, 0]} alto={p.alto ?? 0.6} k={p.k} estilo={p.estilo} sub={p.sub} />,
   rotulo: (p) => <Rotulo texto={p.texto} p={p.en ?? [0, 2, 0]} ancho={p.ancho} rot={p.rot} color={p.color} fondo={p.fondo} brilla={p.brilla} />,
 };

@@ -1,6 +1,6 @@
 # Cómo se escribe el guion de un ensayo 3D
 
-Análisis de cinco videos de referencia (Bukele: soldados en Haití, elecciones de España, la cárcel de Alvise, la respuesta a Žižek, por qué Haití grita «¡Bukele!»). Los cinco duran de 54 a 67 segundos y tienen de 135 a 172 palabras, a unas 2,7 palabras por segundo. Cada uno tiene de 13 a 17 frases de unas 11 palabras. No hay saludo ni presentación: la voz arranca en el segundo 0 y el video termina con 3 segundos del logo.
+Análisis de cinco videos de referencia (Bukele: soldados en Haití, elecciones de España, la cárcel de Alvise, la respuesta a Žižek, por qué Haití grita «¡Bukele!»). Los cinco duran de 54 a 67 segundos y tienen de 135 a 172 palabras, a unas 2,7 palabras por segundo. Cada uno tiene de 13 a 17 frases de unas 11 palabras. No hay saludo ni presentación: la voz arranca en el segundo 0. Las referencias cierran con su logo; los nuestros no llevan logo y terminan con la última imagen.
 
 ## La estructura (siempre la misma)
 
@@ -48,7 +48,7 @@ No hace falta usar los 11 pasos cada vez. Los fijos son el gancho, el contexto c
 ## Exactitud y responsabilidad (obligatorio)
 
 - Cada cifra, fecha, nombre y cita sale de fuentes verificadas. Se busca en la web antes de escribir, con al menos dos fuentes para lo que sea delicado. Se arma una ficha de datos con la fuente de cada uno y se le entrega a Carlos junto con el guion.
-- Las referencias son de un canal con línea editorial (favorable a Bukele). Para Coordenada 18 y Tiguerología se copia la técnica, no la línea. Si el tema tiene otra cara documentada (críticas, cifras en disputa, derechos humanos), se dice en una frase. No se presenta una opinión como hecho.
+- Las referencias son de un canal con línea editorial (favorable a Bukele). En los videos de Carlos se copia la técnica, no la línea. Si el tema tiene otra cara documentada (críticas, cifras en disputa, derechos humanos), se dice en una frase. No se presenta una opinión como hecho.
 - Las personas acusadas de un delito se nombran con «según el Ministerio Público», «presuntamente», «está acusado de». En pantalla solo salen siluetas sin cara: nunca se imita la cara de una persona real.
 - Nada de datos de menores ni de víctimas de violencia sexual.
 

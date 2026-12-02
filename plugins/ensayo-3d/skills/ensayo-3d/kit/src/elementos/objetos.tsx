@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { Ambiente, C } from "../estilo";
-import { ConoLuz, Halo, Brillos } from "../mundos/base";
+import { ConoLuz, Halo, Brillos, CharcoLuz } from "../mundos/base";
 import { azar, cifra, mezclaV, progreso, rebote, suave, texturaBrillo, texturaSombra, useLienzo, useTextura, V3 } from "../util";
 import { Letrero3D, Rotulo } from "./letrero";
 
@@ -98,50 +98,104 @@ export const Helicoptero: React.FC<Base & { ruta?: any; color?: string; foco?: b
   );
 };
 
-export const Blindado: React.FC<Base & { ruta?: any; color?: string; bandera?: string; luces?: boolean }> = (p) => {
+export const Blindado: React.FC<Base & { ruta?: any; color?: string; bandera?: string; luces?: boolean; faros?: boolean; torreta?: boolean; quemado?: boolean }> = (p) => {
   const { pos, rumbo } = enRuta(p);
   const esc = (p.escala ?? 1) * (p.k ?? 1);
-  const color = p.color ?? "#56633a";
+  const color = p.quemado ? "#2a2522" : p.color ?? "#56633a";
+  const oscuro = new THREE.Color(color).multiplyScalar(0.72).getStyle();
   const tex = useTextura(p.bandera ? `banderas/${p.bandera}.svg` : null);
   const giro = p.ruta ? p.t * 6 : 0;
+  const traqueteo = p.ruta ? Math.sin(p.t * 17) * 0.015 : 0;
   return (
     <group position={pos} rotation-y={rumbo} scale={[esc, esc, esc]}>
       <Sombra tam={5} />
-      <mesh position={[0, 1.1, 0]}>
-        <boxGeometry args={[2.2, 1.3, 4.2]} />
-        <meshStandardMaterial color={color} roughness={0.7} />
-      </mesh>
-      <mesh position={[0, 2.0, -0.3]}>
-        <boxGeometry args={[2.0, 0.7, 2.8]} />
-        <meshStandardMaterial color={color} roughness={0.7} />
-      </mesh>
-      <mesh position={[0, 2.0, 1.12]}>
-        <boxGeometry args={[1.8, 0.45, 0.05]} />
-        <meshStandardMaterial color="#1c232b" metalness={0.4} roughness={0.2} />
-      </mesh>
-      {[-1.15, 1.15].flatMap((x) => [-1.3, 1.3].map((z) => (
-        <mesh key={`${x}${z}`} position={[x, 0.5, z]} rotation-z={Math.PI / 2}>
-          <cylinderGeometry args={[0.5, 0.5, 0.35, 16]} />
-          <meshStandardMaterial color="#1a1a1a" roughness={0.9} />
+      <group position-y={traqueteo}>
+        {/* casco: cuerpo bajo, cabina y capó en rampa */}
+        <mesh position={[0, 1.15, -0.25]}>
+          <boxGeometry args={[2.3, 1.2, 3.7]} />
+          <meshStandardMaterial color={color} roughness={0.75} />
         </mesh>
-      )))}
+        <mesh position={[0, 1.18, 1.85]} rotation-x={-0.32}>
+          <boxGeometry args={[2.2, 0.9, 1.0]} />
+          <meshStandardMaterial color={color} roughness={0.75} />
+        </mesh>
+        <mesh position={[0, 2.05, -0.55]}>
+          <boxGeometry args={[2.05, 0.75, 2.7]} />
+          <meshStandardMaterial color={color} roughness={0.75} />
+        </mesh>
+        {/* parabrisas y ventanillas */}
+        <mesh position={[0, 2.08, 0.81]} rotation-x={-0.25}>
+          <boxGeometry args={[1.8, 0.5, 0.05]} />
+          <meshStandardMaterial color="#1a222c" metalness={0.5} roughness={0.15} />
+        </mesh>
+        {[-1.03, 1.03].map((x) =>
+          [-1.2, -0.2].map((z) => (
+            <mesh key={`v${x}${z}`} position={[x, 2.1, z]}>
+              <boxGeometry args={[0.04, 0.35, 0.6]} />
+              <meshStandardMaterial color="#1a222c" metalness={0.5} roughness={0.15} />
+            </mesh>
+          )),
+        )}
+        {/* defensa, faja oscura y escotilla */}
+        <mesh position={[0, 0.72, 2.3]}>
+          <boxGeometry args={[2.35, 0.3, 0.25]} />
+          <meshStandardMaterial color={oscuro} roughness={0.8} />
+        </mesh>
+        <mesh position={[0, 0.58, -0.2]}>
+          <boxGeometry args={[2.36, 0.12, 4.4]} />
+          <meshStandardMaterial color={oscuro} roughness={0.8} />
+        </mesh>
+        {p.torreta !== false ? (
+          <group position={[0, 2.5, -0.8]}>
+            <mesh>
+              <cylinderGeometry args={[0.45, 0.55, 0.32, 14]} />
+              <meshStandardMaterial color={oscuro} roughness={0.7} />
+            </mesh>
+            <mesh position={[0, 0.1, 0.75]} rotation-x={Math.PI / 2}>
+              <cylinderGeometry args={[0.05, 0.06, 1.2, 8]} />
+              <meshStandardMaterial color="#1b1b1b" roughness={0.5} />
+            </mesh>
+          </group>
+        ) : null}
+      </group>
+      {/* ruedas con rin */}
+      {[-1.18, 1.18].flatMap((x) =>
+        [-1.45, 0.05, 1.45].map((z) => (
+          <group key={`${x}${z}`} position={[x, 0.55, z]} rotation-x={giro}>
+            <mesh rotation-z={Math.PI / 2}>
+              <cylinderGeometry args={[0.55, 0.55, 0.38, 18]} />
+              <meshStandardMaterial color="#161616" roughness={0.95} />
+            </mesh>
+            <mesh rotation-z={Math.PI / 2} position={[x > 0 ? 0.2 : -0.2, 0, 0]}>
+              <cylinderGeometry args={[0.26, 0.26, 0.02, 12]} />
+              <meshStandardMaterial color={oscuro} roughness={0.6} />
+            </mesh>
+          </group>
+        )),
+      )}
       {tex ? (
-        <mesh position={[1.111, 1.3, 0.2]} rotation-y={Math.PI / 2}>
+        <mesh position={[1.161, 1.35, -0.4]} rotation-y={Math.PI / 2}>
           <planeGeometry args={[0.9, 0.6]} />
           <meshStandardMaterial key={tex ? (tex as any).uuid : "sin-textura"} map={tex} />
         </mesh>
       ) : null}
-      {p.luces !== false ? (
+      {p.luces !== false && !p.quemado ? (
         <>
-          <Halo p={[-0.7, 1.0, 2.15]} tam={1.4} color="#fff2c8" fuerza={0.9} />
-          <Halo p={[0.7, 1.0, 2.15]} tam={1.4} color="#fff2c8" fuerza={0.9} />
+          <Halo p={[-0.75, 1.05, 2.45]} tam={p.faros ? 2.4 : 1.4} color="#fff2c8" fuerza={p.faros ? 0.95 : 0.9} />
+          <Halo p={[0.75, 1.05, 2.45]} tam={p.faros ? 2.4 : 1.4} color="#fff2c8" fuerza={p.faros ? 0.95 : 0.9} />
+          {p.faros ? (
+            <>
+              <Halo p={[-0.75, 1.05, 2.5]} tam={0.9} color="#ffffff" fuerza={1} />
+              <Halo p={[0.75, 1.05, 2.5]} tam={0.9} color="#ffffff" fuerza={1} />
+              <CharcoLuz p={[0, 0.03, 6]} tam={9} color="#ffe6b0" fuerza={0.5} />
+            </>
+          ) : null}
         </>
       ) : null}
     </group>
   );
 };
 
-// Avión de transporte (tipo Hércules) con la rampa de atrás abierta y luz adentro
 export const Avion: React.FC<Base & { ruta?: any; rampa?: boolean; luzAdentro?: boolean; vuela?: boolean; color?: string }> = (p) => {
   const { pos, rumbo } = enRuta(p);
   const esc = (p.escala ?? 1) * (p.k ?? 1);

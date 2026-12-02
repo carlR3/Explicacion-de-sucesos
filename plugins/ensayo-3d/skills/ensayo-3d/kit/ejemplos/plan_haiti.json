@@ -1,10 +1,5 @@
 {
  "voz": "voz/ejemplo.mp3",
- "marca": {
-  "logo": "marca/coordenada18.png",
-  "nombre": "COORDENADA 18",
-  "lema": "Noticias que se entienden"
- },
  "claves": [
   "Bukele",
   "ONU",
@@ -144,18 +139,19 @@
   },
   {
    "desde": "Las pandillas",
-   "nota": "las pandillas toman la capital",
-   "mundo": "mapa",
+   "nota": "las pandillas toman la capital: calles en rojo desde arriba",
+   "mundo": "barrio",
+   "ambiente": "dia",
    "camara": {
     "desde": [
      0,
-     15,
-     8
+     86,
+     10
     ],
     "hasta": [
      0,
-     11,
-     6
+     62,
+     7
     ],
     "mira": [
      0,
@@ -165,35 +161,15 @@
     "fov": 40
    },
    "opciones": {
-    "region": {
-     "lon": [
-      -72.75,
-      -71.9
-     ],
-     "lat": [
-      18.3,
-      18.85
-     ]
-    },
-    "detalle": "alto",
-    "margen": 0.05,
-    "mancha": {
-     "pais": "ht",
-     "color": "#ff3b30",
+    "zonas": {
      "t0": "@pandillas",
      "t1": "@capital+0.3",
-     "cubre": 1,
-     "desde": "puerto principe",
-     "radio": 5
+     "centro": [
+      4,
+      -6
+     ]
     },
-    "marcadores": [
-     {
-      "lugar": "puerto principe",
-      "nombre": "PUERTO PRÍNCIPE",
-      "aparece": "@capital",
-      "color": "#ffffff"
-     }
-    ]
+    "semilla": 5
    }
   },
   {
@@ -382,6 +358,7 @@
    "mundo": "calle",
    "ambiente": "atardecer",
    "opciones": {
+    "mercado": true,
     "ventanas": 0.15
    },
    "camara": {
@@ -417,7 +394,7 @@
      "tipo": "multitud",
      "cantidad": 4,
      "formacion": "fila",
-     "estilo": "soldado",
+     "estilo": "luz",
      "desde": [
       -1.6,
       0,
@@ -962,7 +939,7 @@
    "desde": "el miedo",
    "nota": "el miedo cambió de bando: calle de fiesta",
    "mundo": "calle",
-   "ambiente": "atardecer",
+   "ambiente": "ocaso",
    "opciones": {
     "banderines": true,
     "banderinesColores": [
@@ -999,7 +976,8 @@
       -16
      ],
      "ancho": 9,
-     "profundidad": 30
+     "profundidad": 30,
+     "animo": 0.35
     }
    ]
   },

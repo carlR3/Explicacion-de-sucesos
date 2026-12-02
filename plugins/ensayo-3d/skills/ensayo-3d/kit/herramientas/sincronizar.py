@@ -167,7 +167,8 @@ def main():
         "escenas": escenas,
         "marca": plan.get("marca"),
         "duracionVoz": round(dur, 3),
-        "cierre": plan.get("cierre", 3),
+        "cierre": plan.get("cierre", 3 if plan.get("marca") else 0.5),
+        "subtitulos": plan.get("subtitulos", "caja"),
     }
     json.dump(salida, open(sys.argv[3], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{len(escenas)} escenas, voz {dur:.1f} s")
