@@ -1,0 +1,1110 @@
+{
+ "voz": "voz/ejemplo.mp3",
+ "marca": {
+  "logo": "marca/coordenada18.png",
+  "nombre": "COORDENADA 18",
+  "lema": "Noticias que se entienden"
+ },
+ "claves": [
+  "Bukele",
+  "ONU",
+  "mitad",
+  "bando"
+ ],
+ "escenas": [
+  {
+   "nota": "gancho: Haití grita Bukele",
+   "mundo": "plaza",
+   "ambiente": "atardecer",
+   "camara": {
+    "desde": [
+     0,
+     9,
+     24
+    ],
+    "hasta": [
+     0,
+     7,
+     17
+    ],
+    "mira": [
+     0,
+     1.5,
+     -8
+    ],
+    "fov": 42
+   },
+   "elementos": [
+    {
+     "tipo": "multitud",
+     "cantidad": 1700,
+     "formacion": "multitud",
+     "centro": [
+      0,
+      0,
+      -8
+     ],
+     "ancho": 36,
+     "profundidad": 34,
+     "banderas": {
+      "pais": "ht",
+      "cada": 13
+     },
+     "animo": 0.45
+    },
+    {
+     "tipo": "multitud",
+     "cantidad": 260,
+     "formacion": "multitud",
+     "centro": [
+      0,
+      0,
+      -2
+     ],
+     "ancho": 30,
+     "profundidad": 14,
+     "banderas": {
+      "pais": "sv",
+      "cada": 5
+     },
+     "semilla": 31,
+     "animo": 0.45
+    },
+    {
+     "tipo": "pancarta",
+     "texto": "¡BUKELE!",
+     "en": [
+      0,
+      3.3,
+      -1
+     ],
+     "ancho": 5.5,
+     "color": "#1f3f9a",
+     "borde": "#1f3f9a",
+     "aparece": "@gritar"
+    }
+   ]
+  },
+  {
+   "desde": "Porque llegó",
+   "nota": "de El Salvador a Haití en semanas",
+   "mundo": "mapa",
+   "camara": {
+    "desde": [
+     0,
+     25,
+     13
+    ],
+    "hasta": [
+     0,
+     21,
+     10
+    ],
+    "mira": [
+     0,
+     0,
+     0
+    ],
+    "fov": 40
+   },
+   "opciones": {
+    "enfoque": [
+     "sv",
+     "ht"
+    ],
+    "resaltar": [
+     {
+      "pais": "sv",
+      "bandera": true
+     },
+     {
+      "pais": "ht",
+      "bandera": true,
+      "aparece": "@Haití"
+     }
+    ],
+    "flechas": [
+     {
+      "de": "san salvador",
+      "a": "puerto principe",
+      "t0": "@llegó",
+      "t1": "@semanas+0.5"
+     }
+    ],
+    "nombres": [
+     {
+      "pais": "sv"
+     },
+     {
+      "pais": "ht",
+      "aparece": "@Haití"
+     }
+    ]
+   }
+  },
+  {
+   "desde": "Las pandillas",
+   "nota": "las pandillas toman la capital",
+   "mundo": "mapa",
+   "camara": {
+    "desde": [
+     0,
+     15,
+     8
+    ],
+    "hasta": [
+     0,
+     11,
+     6
+    ],
+    "mira": [
+     0,
+     0,
+     0
+    ],
+    "fov": 40
+   },
+   "opciones": {
+    "region": {
+     "lon": [
+      -72.75,
+      -71.9
+     ],
+     "lat": [
+      18.3,
+      18.85
+     ]
+    },
+    "detalle": "alto",
+    "margen": 0.05,
+    "mancha": {
+     "pais": "ht",
+     "color": "#ff3b30",
+     "t0": "@pandillas",
+     "t1": "@capital+0.3",
+     "cubre": 1,
+     "desde": "puerto principe",
+     "radio": 5
+    },
+    "marcadores": [
+     {
+      "lugar": "puerto principe",
+      "nombre": "PUERTO PRÍNCIPE",
+      "aparece": "@capital",
+      "color": "#ffffff"
+     }
+    ]
+   }
+  },
+  {
+   "desde": "Y la violencia",
+   "nota": "velas = muertos",
+   "mundo": "vacio",
+   "ambiente": "oscuro",
+   "opciones": {
+    "foco": false
+   },
+   "camara": {
+    "desde": [
+     0,
+     4.5,
+     15
+    ],
+    "hasta": [
+     0,
+     3,
+     8.5
+    ],
+    "mira": [
+     0,
+     0.4,
+     -10
+    ],
+    "fov": 42
+   },
+   "elementos": [
+    {
+     "tipo": "velas",
+     "cantidad": 1500,
+     "centro": [
+      0,
+      0,
+      -12
+     ],
+     "ancho": 30,
+     "profundidad": 36,
+     "aparecen": {
+      "t0": "@violencia",
+      "t1": "@años"
+     }
+    }
+   ],
+   "cifras": [
+    {
+     "de": 0,
+     "a": 20000,
+     "prefijo": "+",
+     "t0": "@violencia",
+     "t1": "@muertos",
+     "en": [
+      0,
+      1.8,
+      -3
+     ]
+    }
+   ]
+  },
+  {
+   "desde": "La ONU",
+   "nota": "cascos azules prometidos",
+   "mundo": "explanada",
+   "ambiente": "dia",
+   "camara": {
+    "desde": [
+     0,
+     6,
+     18
+    ],
+    "hasta": [
+     0,
+     5,
+     12
+    ],
+    "mira": [
+     0,
+     0.6,
+     -14
+    ],
+    "fov": 42
+   },
+   "elementos": [
+    {
+     "tipo": "multitud",
+     "cantidad": 1600,
+     "formacion": "cuadricula",
+     "estilo": "casco_azul",
+     "centro": [
+      0,
+      0,
+      -16
+     ],
+     "ancho": 26,
+     "separacion": 0.62,
+     "aparecen": {
+      "t0": "@ONU",
+      "t1": "@soldados",
+      "orden": "fondo"
+     }
+    }
+   ],
+   "cifras": [
+    {
+     "a": 5500,
+     "unidad": "soldados",
+     "estilo": "azul",
+     "en": [
+      0,
+      2.2,
+      -4
+     ],
+     "aparece": "@5500"
+    }
+   ]
+  },
+  {
+   "desde": "y un año después",
+   "nota": "ni la mitad",
+   "mundo": "explanada",
+   "ambiente": "dia",
+   "camara": {
+    "desde": [
+     0,
+     22,
+     12
+    ],
+    "hasta": [
+     0,
+     20,
+     9
+    ],
+    "mira": [
+     0,
+     0,
+     -12
+    ],
+    "fov": 42
+   },
+   "elementos": [
+    {
+     "tipo": "multitud",
+     "cantidad": 700,
+     "formacion": "cuadricula",
+     "estilo": "casco_azul",
+     "centro": [
+      -6.5,
+      0,
+      -12
+     ],
+     "ancho": 12,
+     "separacion": 0.62
+    },
+    {
+     "tipo": "multitud",
+     "cantidad": 700,
+     "formacion": "cuadricula",
+     "estilo": "casco_azul",
+     "centro": [
+      6.5,
+      0,
+      -12
+     ],
+     "ancho": 12,
+     "separacion": 0.62,
+     "desaparece": "@llegaban"
+    }
+   ],
+   "etiquetas": [
+    {
+     "texto": "NI LA MITAD",
+     "pantalla": [
+      0.5,
+      0.62
+     ],
+     "estilo": "rojo",
+     "aparece": "@mitad",
+     "tam": 48
+    }
+   ]
+  },
+  {
+   "desde": "Entonces",
+   "nota": "secuestran a 4 militares",
+   "mundo": "calle",
+   "ambiente": "atardecer",
+   "opciones": {
+    "ventanas": 0.15
+   },
+   "camara": {
+    "desde": [
+     0,
+     2.3,
+     9
+    ],
+    "hasta": [
+     0,
+     2.1,
+     6
+    ],
+    "mira": [
+     0,
+     1.2,
+     -8
+    ],
+    "fov": 42
+   },
+   "elementos": [
+    {
+     "tipo": "blindado",
+     "en": [
+      0.6,
+      0,
+      -12
+     ],
+     "mira": 0.15,
+     "bandera": "sv"
+    },
+    {
+     "tipo": "multitud",
+     "cantidad": 4,
+     "formacion": "fila",
+     "estilo": "soldado",
+     "desde": [
+      -1.6,
+      0,
+      -4
+     ],
+     "hasta": [
+      1.6,
+      0,
+      -4
+     ],
+     "escala": 1.5,
+     "destacados": {
+      "cantidad": 4,
+      "color": "#ff5a4f",
+      "accion": "salen",
+      "hacia": [
+       -3,
+       0,
+       -45
+      ],
+      "t0": "@atacaron",
+      "t1": "@llevaron+1"
+     }
+    }
+   ],
+   "cifras": [
+    {
+     "a": 4,
+     "unidad": "militares",
+     "en": [
+      0,
+      3.4,
+      -4
+     ],
+     "aparece": "@cuatro",
+     "estilo": "grande"
+    }
+   ]
+  },
+  {
+   "desde": "Y Bukele les dijo",
+   "nota": "la advertencia",
+   "mundo": "escenario",
+   "opciones": {
+    "focos": [
+     {
+      "x": 0,
+      "color": "#7fb6ff"
+     }
+    ],
+    "telon": "#152a5c"
+   },
+   "camara": {
+    "desde": [
+     0,
+     3,
+     11
+    ],
+    "hasta": [
+     0,
+     2.9,
+     9
+    ],
+    "mira": [
+     0,
+     2.3,
+     0
+    ],
+    "fov": 38
+   },
+   "elementos": [
+    {
+     "tipo": "silueta",
+     "en": [
+      0,
+      0,
+      0.2
+     ],
+     "accesorio": "gorra",
+     "pose": "habla",
+     "contorno": "#8cc4ff",
+     "alto": 2.3
+    }
+   ],
+   "etiquetas": [
+    {
+     "texto": "BUKELE",
+     "en": [
+      0,
+      3.25,
+      0.2
+     ],
+     "estilo": "azul",
+     "aparece": "@Bukele"
+    }
+   ]
+  },
+  {
+   "desde": "Ya acabamos",
+   "nota": "lo hizo en El Salvador",
+   "mundo": "mapa",
+   "camara": {
+    "desde": [
+     0,
+     13,
+     7
+    ],
+    "hasta": [
+     0,
+     11,
+     5.5
+    ],
+    "mira": [
+     0,
+     0,
+     0
+    ],
+    "fov": 40
+   },
+   "opciones": {
+    "enfoque": [
+     "sv"
+    ],
+    "detalle": "alto",
+    "margen": 0.6,
+    "resaltar": [
+     {
+      "pais": "sv",
+      "bandera": true,
+      "sube": "@Salvador",
+      "brillo": true
+     }
+    ],
+    "nombres": [
+     {
+      "pais": "sv"
+     }
+    ]
+   }
+  },
+  {
+   "desde": "y también podemos",
+   "nota": "y lo puede hacer en Haití",
+   "mundo": "mapa",
+   "camara": {
+    "desde": [
+     0,
+     14,
+     8
+    ],
+    "hasta": [
+     0,
+     12,
+     6.5
+    ],
+    "mira": [
+     0,
+     0,
+     0
+    ],
+    "fov": 40
+   },
+   "opciones": {
+    "enfoque": [
+     "ht"
+    ],
+    "detalle": "alto",
+    "margen": 0.6,
+    "resaltar": [
+     {
+      "pais": "ht",
+      "color": "#c0392b"
+     }
+    ],
+    "marcadores": [
+     {
+      "lugar": "puerto principe",
+      "objetivo": true,
+      "aparece": "@acabar",
+      "color": "#ff5a4f"
+     }
+    ]
+   }
+  },
+  {
+   "desde": "En menos de dos semanas",
+   "nota": "llegan helicópteros, blindados y soldados",
+   "mundo": "explanada",
+   "ambiente": "dia",
+   "opciones": {
+    "pista": true
+   },
+   "camara": {
+    "desde": [
+     0,
+     7,
+     20
+    ],
+    "hasta": [
+     0,
+     6,
+     14
+    ],
+    "mira": [
+     0,
+     2,
+     -20
+    ],
+    "fov": 42
+   },
+   "elementos": [
+    {
+     "tipo": "helicoptero",
+     "ruta": {
+      "desde": [
+       -9,
+       11,
+       -34
+      ],
+      "hasta": [
+       -5,
+       7,
+       -22
+      ],
+      "t0": "+0",
+      "t1": "@blindados"
+     },
+     "mira": 0.4
+    },
+    {
+     "tipo": "helicoptero",
+     "ruta": {
+      "desde": [
+       12,
+       12,
+       -40
+      ],
+      "hasta": [
+       5,
+       8,
+       -26
+      ],
+      "t0": "+0.3",
+      "t1": "@soldados"
+     },
+     "mira": -0.5
+    },
+    {
+     "tipo": "blindado",
+     "ruta": {
+      "desde": [
+       -3.5,
+       0,
+       -60
+      ],
+      "hasta": [
+       -3.5,
+       0,
+       -14
+      ],
+      "t0": "@blindados",
+      "t1": "@soldados"
+     },
+     "bandera": "sv"
+    },
+    {
+     "tipo": "blindado",
+     "ruta": {
+      "desde": [
+       3.5,
+       0,
+       -62
+      ],
+      "hasta": [
+       3.5,
+       0,
+       -16
+      ],
+      "t0": "@blindados+0.3",
+      "t1": "@soldados+0.3"
+     },
+     "bandera": "sv"
+    },
+    {
+     "tipo": "multitud",
+     "cantidad": 700,
+     "formacion": "cuadricula",
+     "estilo": "soldado",
+     "centro": [
+      0,
+      0,
+      -34
+     ],
+     "ancho": 22,
+     "aparecen": {
+      "t0": "@más de",
+      "t1": "@soldados+0.6",
+      "orden": "fondo"
+     }
+    }
+   ],
+   "cifras": [
+    {
+     "de": 0,
+     "a": 2000,
+     "prefijo": "+",
+     "unidad": "soldados",
+     "t0": "@más de",
+     "t1": "@soldados",
+     "en": [
+      0,
+      4,
+      -26
+     ],
+     "estilo": "normal"
+    }
+   ]
+  },
+  {
+   "desde": "tantos como la ONU",
+   "nota": "2 semanas contra 1 año",
+   "mundo": "vacio",
+   "ambiente": "noche",
+   "camara": {
+    "desde": [
+     0,
+     2.8,
+     12
+    ],
+    "hasta": [
+     0,
+     2.6,
+     10
+    ],
+    "mira": [
+     0,
+     1.4,
+     0
+    ],
+    "fov": 40
+   },
+   "elementos": [
+    {
+     "tipo": "bloques",
+     "bloques": [
+      {
+       "valor": "2",
+       "titulo": "El Salvador",
+       "sub": "semanas",
+       "pais": "sv"
+      },
+      {
+       "valor": "1",
+       "titulo": "ONU",
+       "sub": "año",
+       "pais": "un"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "desde": "Ya le quitaron",
+   "nota": "recuperan el estadio",
+   "mundo": "explanada",
+   "ambiente": "atardecer",
+   "opciones": {
+    "suelo": "cesped",
+    "rejilla": false
+   },
+   "camara": {
+    "desde": [
+     0,
+     2.2,
+     13
+    ],
+    "hasta": [
+     0,
+     2.6,
+     9
+    ],
+    "mira": [
+     0,
+     3,
+     -8
+    ],
+    "fov": 42
+   },
+   "elementos": [
+    {
+     "tipo": "bandera",
+     "pais": "ht",
+     "en": [
+      0,
+      0,
+      -8
+     ],
+     "alto": 7,
+     "ancho": 2.6,
+     "sube": {
+      "t0": "@quitaron",
+      "t1": "@nacional"
+     }
+    },
+    {
+     "tipo": "rotulo",
+     "texto": "ESTADIO NACIONAL",
+     "en": [
+      0,
+      1.0,
+      -4.5
+     ],
+     "ancho": 7,
+     "fondo": "rgba(10,14,26,0.85)"
+    },
+    {
+     "tipo": "multitud",
+     "cantidad": 40,
+     "formacion": "fila",
+     "estilo": "soldado",
+     "desde": [
+      -8,
+      0,
+      -6
+     ],
+     "hasta": [
+      8,
+      0,
+      -6
+     ]
+    }
+   ]
+  },
+  {
+   "desde": "donde Haití",
+   "nota": "ni el Mundial",
+   "mundo": "explanada",
+   "ambiente": "atardecer",
+   "opciones": {
+    "suelo": "cesped",
+    "rejilla": false
+   },
+   "camara": {
+    "desde": [
+     -3,
+     1.4,
+     6
+    ],
+    "hasta": [
+     3,
+     1.6,
+     6
+    ],
+    "mira": [
+     0,
+     1,
+     -6
+    ],
+    "fov": 40
+   },
+   "elementos": [
+    {
+     "tipo": "multitud",
+     "cantidad": 22,
+     "formacion": "multitud",
+     "centro": [
+      0,
+      0,
+      -8
+     ],
+     "ancho": 18,
+     "profundidad": 6,
+     "colores": [
+      "#00209f",
+      "#d21034"
+     ]
+    },
+    {
+     "tipo": "rotulo",
+     "texto": "MUNDIAL",
+     "en": [
+      0,
+      3.2,
+      -10
+     ],
+     "ancho": 5,
+     "color": "#ffd36b",
+     "brilla": true
+    }
+   ]
+  },
+  {
+   "desde": "Como dijo",
+   "nota": "un vecino",
+   "mundo": "calle",
+   "ambiente": "noche",
+   "camara": {
+    "desde": [
+     -1,
+     2,
+     8
+    ],
+    "hasta": [
+     0.5,
+     2,
+     6
+    ],
+    "mira": [
+     5,
+     1.6,
+     -3
+    ],
+    "fov": 40
+   },
+   "elementos": [
+    {
+     "tipo": "silueta",
+     "en": [
+      5.4,
+      0.16,
+      -3
+     ],
+     "mira": -1.2,
+     "contorno": "#ffc98a",
+     "alto": 1.9,
+     "accesorio": "calvo"
+    }
+   ],
+   "etiquetas": [
+    {
+     "texto": "UN VECINO",
+     "en": [
+      5.4,
+      2.5,
+      -3
+     ],
+     "aparece": "@vecino"
+    }
+   ]
+  },
+  {
+   "desde": "el miedo",
+   "nota": "el miedo cambió de bando: calle de fiesta",
+   "mundo": "calle",
+   "ambiente": "atardecer",
+   "opciones": {
+    "banderines": true,
+    "banderinesColores": [
+     "#00209f",
+     "#d21034"
+    ]
+   },
+   "camara": {
+    "desde": [
+     0,
+     2.4,
+     12
+    ],
+    "hasta": [
+     0,
+     2.2,
+     6
+    ],
+    "mira": [
+     0,
+     1.5,
+     -30
+    ],
+    "fov": 42
+   },
+   "elementos": [
+    {
+     "tipo": "multitud",
+     "cantidad": 90,
+     "formacion": "multitud",
+     "centro": [
+      0,
+      0,
+      -16
+     ],
+     "ancho": 9,
+     "profundidad": 30
+    }
+   ]
+  },
+  {
+   "desde": "Por eso",
+   "nota": "por eso lo quieren",
+   "mundo": "plaza",
+   "ambiente": "atardecer",
+   "camara": {
+    "desde": [
+     0,
+     4,
+     11
+    ],
+    "hasta": [
+     0,
+     6,
+     16
+    ],
+    "mira": [
+     0,
+     2.4,
+     -4
+    ],
+    "fov": 42
+   },
+   "elementos": [
+    {
+     "tipo": "multitud",
+     "cantidad": 1700,
+     "formacion": "multitud",
+     "centro": [
+      0,
+      0,
+      -8
+     ],
+     "ancho": 36,
+     "profundidad": 34,
+     "banderas": {
+      "pais": "ht",
+      "cada": 11
+     },
+     "animo": 0.45
+    },
+    {
+     "tipo": "pancarta",
+     "texto": "¡BUKELE!",
+     "en": [
+      0,
+      3.3,
+      -1
+     ],
+     "ancho": 6.5,
+     "color": "#1f3f9a",
+     "borde": "#1f3f9a"
+    }
+   ]
+  },
+  {
+   "desde": "Envíaselo",
+   "nota": "cierre: grúa hacia arriba",
+   "mundo": "plaza",
+   "ambiente": "atardecer",
+   "camara": {
+    "desde": [
+     0,
+     8,
+     16
+    ],
+    "hasta": [
+     0,
+     26,
+     22
+    ],
+    "mira": [
+     0,
+     1,
+     -8
+    ],
+    "miraHasta": [
+     0,
+     0,
+     -10
+    ],
+    "fov": 45
+   },
+   "elementos": [
+    {
+     "tipo": "multitud",
+     "cantidad": 2200,
+     "formacion": "multitud",
+     "centro": [
+      0,
+      0,
+      -8
+     ],
+     "ancho": 40,
+     "profundidad": 38,
+     "banderas": {
+      "pais": "ht",
+      "cada": 9
+     },
+     "animo": 0.45
+    }
+   ]
+  }
+ ]
+}

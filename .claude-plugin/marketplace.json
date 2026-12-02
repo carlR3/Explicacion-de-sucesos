@@ -1,0 +1,17 @@
+{
+  "name": "explicacion-de-sucesos",
+  "owner": {
+    "name": "Carlos De La Cruz"
+  },
+  "metadata": {
+    "description": "Skills de Carlos De La Cruz para hacer videos que explican noticias y sucesos."
+  },
+  "plugins": [
+    {
+      "name": "ensayo-3d",
+      "source": "./plugins/ensayo-3d",
+      "description": "Videos verticales tipo ensayo visual 3D (como los de Fe y Política): una metáfora en 3D por frase, cifras que cuentan, subtítulos karaoke y logo de agua, sin música ni efectos.",
+      "version": "0.1.0"
+    }
+  ]
+}
