@@ -15,32 +15,35 @@ const CADERA = 0.5, HOMBRO = 0.875, ANCHO_CADERA = 0.085, ANCHO_HOMBRO = 0.215;
 type Piezas = { tronco: THREE.BufferGeometry; cabeza: THREE.BufferGeometry; pierna: THREE.BufferGeometry; brazo: THREE.BufferGeometry; extra: THREE.BufferGeometry | null };
 const CACHE: Record<string, Piezas> = {};
 
-export function piezasPersona(estilo: EstiloPersona): Piezas {
-  if (CACHE[estilo]) return CACHE[estilo];
-  const torso = new THREE.CapsuleGeometry(0.155, 0.28, 5, 12);
+// simple = menos polígonos (para multitudes de cientos o miles: se ven igual de lejos y dibujan el doble de rápido)
+export function piezasPersona(estilo: EstiloPersona, simple = false): Piezas {
+  const clave = estilo + (simple ? "_s" : "");
+  if (CACHE[clave]) return CACHE[clave];
+  const cs = simple ? 2 : 5, rs = simple ? 7 : 12;
+  const torso = new THREE.CapsuleGeometry(0.155, 0.28, cs, rs);
   torso.scale(1.1, 1, 0.72);
   torso.translate(0, 0.72, 0);
-  const caderas = new THREE.CapsuleGeometry(0.12, 0.08, 4, 10);
+  const caderas = new THREE.CapsuleGeometry(0.12, 0.08, simple ? 2 : 4, simple ? 6 : 10);
   caderas.rotateZ(Math.PI / 2);
   caderas.scale(1, 1, 0.75);
   caderas.translate(0, CADERA, 0);
   const cuello = new THREE.CylinderGeometry(0.045, 0.05, 0.08, 8);
   cuello.translate(0, 0.98, 0);
   const tronco = mergeGeometries([torso, caderas, cuello])!;
-  const cabeza = new THREE.SphereGeometry(0.112, 14, 12);
+  const cabeza = new THREE.SphereGeometry(0.112, simple ? 8 : 14, simple ? 6 : 12);
   cabeza.scale(0.94, 1.08, 1);
   cabeza.translate(0, 1.075, 0);
-  const pierna = new THREE.CapsuleGeometry(0.066, 0.36, 4, 8);
+  const pierna = new THREE.CapsuleGeometry(0.066, 0.36, simple ? 1 : 4, simple ? 5 : 8);
   pierna.translate(0, -0.245, 0); // el giro es en la cadera
   const pie = new THREE.BoxGeometry(0.1, 0.05, 0.17);
   pie.translate(0, -0.47, 0.035);
   const piernaYPie = mergeGeometries([pierna, pie])!;
-  const brazo = new THREE.CapsuleGeometry(0.05, 0.34, 4, 8);
+  const brazo = new THREE.CapsuleGeometry(0.05, 0.34, simple ? 1 : 4, simple ? 5 : 8);
   brazo.translate(0, -0.22, 0); // el giro es en el hombro
   let extra: THREE.BufferGeometry | null = null;
   if (estilo === "soldado" || estilo === "casco_azul" || estilo === "policia") {
     const g: THREE.BufferGeometry[] = [];
-    const casco = new THREE.SphereGeometry(estilo === "casco_azul" ? 0.142 : 0.13, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2);
+    const casco = new THREE.SphereGeometry(estilo === "casco_azul" ? 0.142 : 0.13, simple ? 8 : 14, simple ? 4 : 8, 0, Math.PI * 2, 0, Math.PI / 2);
     casco.scale(1, estilo === "policia" ? 0.6 : 0.9, 1.05);
     casco.translate(0, 1.1, 0);
     g.push(casco);
@@ -53,7 +56,7 @@ export function piezasPersona(estilo: EstiloPersona): Piezas {
       const mochila = new THREE.BoxGeometry(0.22, 0.28, 0.1);
       mochila.translate(0, 0.74, -0.16);
       g.push(mochila);
-      const chaleco = new THREE.CapsuleGeometry(0.15, 0.18, 4, 10);
+      const chaleco = new THREE.CapsuleGeometry(0.15, 0.18, cs, simple ? 6 : 10);
       chaleco.scale(1.12, 1, 0.78);
       chaleco.translate(0, 0.76, 0.005);
       g.push(chaleco);
@@ -67,8 +70,8 @@ export function piezasPersona(estilo: EstiloPersona): Piezas {
     cruz2.translate(0, 0.78, 0.12);
     extra = mergeGeometries([cruz, cruz2])!;
   }
-  CACHE[estilo] = { tronco, cabeza, pierna: piernaYPie, brazo, extra };
-  return CACHE[estilo];
+  CACHE[clave] = { tronco, cabeza, pierna: piernaYPie, brazo, extra };
+  return CACHE[clave];
 }
 
 const CAMISAS = ["#c0392b", "#2e86c1", "#f1c40f", "#27ae60", "#ecf0f1", "#8e44ad", "#e67e22", "#1abc9c", "#34495e", "#d35400", "#f5b7b1", "#5d6d7e", "#e8d5b0", "#ff7f7f"];
@@ -129,8 +132,8 @@ function articulacion(base: THREE.Matrix4, x: number, y: number, rx: number, rz:
 
 export const Multitud: React.FC<MultitudProps> = (p) => {
   const estilo = p.estilo ?? "civil";
-  const pz = piezasPersona(estilo);
   const n = Math.max(1, Math.round(p.cantidad));
+  const pz = piezasPersona(estilo, n > 300);
   const refs = {
     tronco: useRef<THREE.InstancedMesh>(null),
     cabeza: useRef<THREE.InstancedMesh>(null),
